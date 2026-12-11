@@ -1,0 +1,8 @@
+"use client";
+import { FormEvent, useState } from "react";
+const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+export default function NewsletterForm(){
+  const [email,setEmail]=useState(""); const [consent,setConsent]=useState(false); const [message,setMessage]=useState(""); const [busy,setBusy]=useState(false);
+  async function submit(e:FormEvent){e.preventDefault();if(!consent)return;setBusy(true);setMessage("");try{const r=await fetch(`${API}/newsletter/subscribe`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,consent:true})});const d=await r.json();if(!r.ok)throw new Error(d.detail||"Unable to subscribe.");setMessage(d.message||"Please check your inbox.");setEmail("");}catch(err){setMessage(err instanceof Error?err.message:"Unable to subscribe.");}finally{setBusy(false);}}
+  return <form onSubmit={submit} className="mt-4 max-w-xl"><div className="flex flex-col gap-2 sm:flex-row"><input aria-label="Email address" required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Your email address" className="min-w-0 flex-1 border border-white/20 bg-white p-3 text-sm text-neutral-900"/><button disabled={busy||!consent} className="bg-red-600 px-5 py-3 text-sm font-bold text-white disabled:opacity-50">{busy?"Submitting…":"Subscribe"}</button></div><label className="mt-3 flex items-start gap-2 text-xs text-white/70"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} className="mt-0.5"/>I agree to receive Diaspora Talk email updates. I can unsubscribe at any time.</label>{message&&<p role="status" className="mt-3 text-xs text-white">{message}</p>}</form>
+}

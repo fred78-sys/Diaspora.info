@@ -1,0 +1,3 @@
+import SiteHeader from "../components/SiteHeader";
+export const metadata={title:"Contact Diaspora Talk"};
+export default function Contact(){return <><SiteHeader/><main className="container max-w-3xl py-10"><p className="kicker text-red-700">Get in touch</p><h1 className="mt-2 text-4xl font-black">Contact the newsroom</h1><div className="mt-7 bg-white p-7"><p className="leading-7 text-neutral-600">For story tips, corrections, right-of-reply requests, licensing enquiries and general questions, contact details will be published here before launch.</p><p className="mt-4 border-l-4 border-red-600 pl-4 text-sm font-bold">Publisher action required: configure a monitored editorial email address and a response process before making this page public.</p></div></main></>}

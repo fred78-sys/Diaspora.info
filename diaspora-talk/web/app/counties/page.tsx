@@ -1,0 +1,5 @@
+import Link from "next/link";
+import SiteHeader from "../components/SiteHeader";
+const API=process.env.NEXT_PUBLIC_API_URL;
+export const metadata={title:"County news across Kenya",description:"Local reporting from all 47 counties of Kenya."};
+export default async function CountiesPage(){let counties:any[]=[];if(API){try{const r=await fetch(`${API}/counties`,{next:{revalidate:3600}});if(r.ok)counties=(await r.json()).items||[];}catch{}}return <><SiteHeader/><main className="container py-10"><p className="kicker text-red-700">Across Kenya</p><h1 className="mt-2 text-4xl font-black">County news</h1><p className="mt-3 max-w-2xl text-neutral-600">Explore local stories and developments from Kenya’s 47 counties.</p><div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{counties.map(c=><Link key={c.id} href={`/county/${c.slug}`} className="bg-white p-4 text-sm font-bold hover:text-red-700">{c.name} <span className="float-right">↗</span></Link>)}</div>{!counties.length&&<p className="mt-6 bg-white p-6 text-sm text-neutral-600">County directory will appear after the first administrator setup.</p>}</main></>}
