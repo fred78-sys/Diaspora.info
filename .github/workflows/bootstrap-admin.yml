@@ -1,1 +1,52 @@
 
+name: Create Diaspora Talk Administrator
+
+on:
+  workflow_dispatch:
+    inputs:
+      email:
+        description: Administrator email
+        required: true
+        type: string
+      name:
+        description: Administrator display name
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  create-admin:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies
+        working-directory: diaspora-talk/api
+        run: pip install .
+
+      - name: Create administrator
+        working-directory: diaspora-talk/api
+        env:
+          DATABASE_URL: ${{ secrets.RENDER_DATABASE_URL }}
+          BOOTSTRAP_ADMIN_PASSWORD: ${{ secrets.BOOTSTRAP_ADMIN_PASSWORD }}
+          ADMIN_EMAIL: ${{ inputs.email }}
+          ADMIN_NAME: ${{ inputs.name }}
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$BOOTSTRAP_ADMIN_PASSWORD" ]; then
+            echo "Required GitHub secrets are missing."
+            exit 1
+          fi
+
+          python -m app.bootstrap \
+            --email "$ADMIN_EMAIL" \
+            --name "$ADMIN_NAME"
+
