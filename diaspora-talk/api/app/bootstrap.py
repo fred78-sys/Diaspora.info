@@ -1,3 +1,4 @@
+import os
 import argparse
 import getpass
 from sqlalchemy import select
