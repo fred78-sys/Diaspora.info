@@ -7,6 +7,8 @@ class Settings(BaseSettings):
     api_v1_prefix: str = "/api/v1"
     database_url: str = "postgresql+psycopg://diaspora:diaspora_dev_only@localhost:5432/diaspora"
     redis_url: str = "redis://localhost:6379/0"
+    RENDER_DATABASE_URL: "postgresql+psycopg://diaspora_admin:9wAq6wZysawc9FOZ94q8fCbuUwD2Rw25@dpg-dcdvtt6gekts73bskktg-a.virginia-postgres.render.com/diaspora_talk"
+    BOOTSTRAP_ADMIN_PASSWORD: "Bubblegum#11965"
     secret_key: str = "development-only-change-me"
     cors_allowed_origins: str = "http://localhost:3000"
     log_level: str = "INFO"
