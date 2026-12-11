@@ -60,8 +60,15 @@ if __name__ == "__main__":
     parser.add_argument("--email", required=True)
     parser.add_argument("--name", required=True)
     args = parser.parse_args()
+    password = os.environ.get("BOOTSTRAP_ADMIN_PASSWORD")
+
+if password:
+    if len(password) < 12:
+        raise SystemExit("Password must be at least 12 characters.")
+else:
     password = getpass.getpass("New administrator password (12+ characters): ")
     confirmation = getpass.getpass("Confirm password: ")
     if password != confirmation:
         raise SystemExit("Passwords do not match.")
-    bootstrap_admin(args.email, args.name, password)
+
+bootstrap_admin(args.email, args.name, password)
